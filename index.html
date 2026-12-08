@@ -11,6 +11,10 @@
   gtag('js', new Date());
 </script>
 <link rel="canonical" href="https://law-friends.net/">
+<!-- 사이트 아이콘(브라우저 탭·구글 검색결과·휴대폰 홈 화면) -->
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <!-- 검색엔진 소유확인(지우면 서치콘솔 확인이 풀린다) -->
 <meta name="google-site-verification" content="YCdu7NDu4zPRL7QDTdrdw7dFd2IvcOIItUy7T5uYing">
 <meta name="naver-site-verification" content="26602d1ca8df557e1e81af48a31c2d155e04889d">
@@ -616,7 +620,9 @@ fillRegions();
 // 처음 언어: 주소의 ?lang=en > 전에 고른 언어 > 브라우저 언어
 function startLang(param) {
   let saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
-  const browser = (navigator.language || 'ko').toLowerCase().startsWith('ko') ? 'ko' : 'en';
+  // 검색 로봇은 영어 브라우저로 들어오므로 브라우저 언어를 따르지 않고 한국어판을 본다(구글에 영어 제목으로 올라갔던 문제)
+  const bot = /bot|crawl|spider|yeti|slurp/i.test(navigator.userAgent);
+  const browser = bot || (navigator.language || 'ko').toLowerCase().startsWith('ko') ? 'ko' : 'en';
   const pick = [param, saved, browser].find(v => v === 'ko' || v === 'en');
   if (pick !== lang) setLang(pick);
 }
